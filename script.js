@@ -218,6 +218,8 @@ moreLove.addEventListener('click', () => {
 });
 
 window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 250));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 resize();
 requestAnimationFrame(drawEffects);
 (function loop() {
