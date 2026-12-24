@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffd9e8" />
+  <title>Merry Christmas, Myles ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="effects" aria-hidden="true"></canvas>
+
+  <div class="bokeh" aria-hidden="true">
+    <span class="bokeh-blob b1"></span>
+    <span class="bokeh-blob b2"></span>
+    <span class="bokeh-blob b3"></span>
+    <span class="bokeh-blob b4"></span>
+  </div>
+
+  <main class="scene">
+    <div class="sparkle s1" aria-hidden="true">✦</div>
+    <div class="sparkle s2" aria-hidden="true">✧</div>
+    <div class="sparkle s3" aria-hidden="true">✦</div>
+    <div class="sparkle s4" aria-hidden="true">♡</div>
+    <div class="sparkle s5" aria-hidden="true">✧</div>
+
+    <header class="heading">
+      <p class="eyebrow"><span>✧</span> a little Christmas magic for <span>✧</span></p>
+      <h1>Merry <span>Christmas</span></h1>
+      <p class="name-tag">dearest <strong>Myles</strong> <span class="heart">♡</span></p>
+    </header>
+
+    <div class="bouquet-stage">
+      <div class="halo" aria-hidden="true"></div>
+      <button class="bouquet-button" id="bouquet" aria-label="Click the pink flower bouquet to open your Christmas letter">
+        <svg class="bouquet-svg" viewBox="0 0 420 520" role="img" aria-label="A sweet bouquet of pink flowers tied with a pink ribbon">
+          <defs>
+            <linearGradient id="wrapGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe3ee" />
+              <stop offset="55%" stop-color="#ffc5dc" />
+              <stop offset="100%" stop-color="#f7a9ca" />
+            </linearGradient>
+            <linearGradient id="wrapBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff0f6" />
+              <stop offset="100%" stop-color="#ffcde1" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9cc2" />
+              <stop offset="100%" stop-color="#ef6fa3" />
+            </linearGradient>
+            <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="6" cy="6" r="2.6" fill="#ffffff" opacity="0.72" />
+              <circle cx="17" cy="17" r="2.6" fill="#ff8dbb" opacity="0.35" />
+            </pattern>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#d96b9b" flood-opacity="0.22" />
+            </filter>
+            <g id="bloom">
+              <g fill="currentColor" stroke="#fff5f9" stroke-width="1.4" opacity="0.96">
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(0)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(45)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(90)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(135)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(180)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(225)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(270)" />
+                <ellipse cx="0" cy="-27" rx="17" ry="23" transform="rotate(315)" />
+              </g>
+              <g fill="#ffffff" opacity="0.32">
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(22)" />
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(82)" />
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(142)" />
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(202)" />
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(262)" />
+                <ellipse cx="0" cy="-25" rx="11" ry="15" transform="rotate(322)" />
+              </g>
+              <g fill="currentColor" opacity="0.92">
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(30)" />
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(90)" />
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(150)" />
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(210)" />
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(270)" />
+                <ellipse cx="0" cy="-13" rx="11" ry="14" transform="rotate(330)" />
+              </g>
+              <circle cx="0" cy="0" r="9.5" fill="#ffe6a8" />
+              <circle cx="-3" cy="-3" r="1.6" fill="#f2b36e" />
+              <circle cx="3" cy="-2" r="1.6" fill="#f2b36e" />
+              <circle cx="0" cy="3" r="1.6" fill="#f2b36e" />
+            </g>
+            <g id="sprig">
+              <path d="M0 0 Q 14 -18 26 -30" fill="none" stroke="#9dc7ab" stroke-width="2.4" stroke-linecap="round" />
+              <ellipse cx="9" cy="-12" rx="10" ry="5.5" transform="rotate(-38 9 -12)" fill="#b7dcc3" />
+              <ellipse cx="18" cy="-24" rx="9" ry="5" transform="rotate(-42 18 -24)" fill="#a5d2b5" />
+              <ellipse cx="4" cy="-3" rx="8" ry="4.5" transform="rotate(-140 4 -3)" fill="#c4e5cf" />
+            </g>
+            <g id="breath">
+              <circle cx="0" cy="0" r="5" fill="#fffafc" />
+              <circle cx="9" cy="-6" r="3.6" fill="#ffe6f0" />
+              <circle cx="-8" cy="-5" r="3.4" fill="#fffafc" />
+              <circle cx="3" cy="-12" r="3.8" fill="#fffafc" />
+              <circle cx="-2" cy="7" r="3.2" fill="#ffe0ec" />
+              <circle cx="0" cy="0" r="1.8" fill="#ffd0a9" />
+            </g>
+          </defs>
+
+          <g class="bouquet-art" filter="url(#softShadow)">
+            <g stroke="#8fbf9e" stroke-width="4" stroke-linecap="round" fill="none">
+              <path d="M124 190 Q 150 310 205 420" />
+              <path d="M170 150 Q 185 290 208 425" />
+              <path d="M215 128 Q 214 280 210 430" />
+              <path d="M266 155 Q 245 295 212 425" />
+              <path d="M304 198 Q 270 320 215 420" />
+              <path d="M94 240 Q 140 330 203 420" />
+              <path d="M332 240 Q 280 330 218 420" />
+            </g>
+
+            <use href="#sprig" transform="translate(150 330) rotate(-12) scale(1.15)" />
+            <use href="#sprig" transform="translate(120 290) rotate(-38) scale(1)" />
+            <use href="#sprig" transform="translate(276 328) rotate(22) scale(-1.1 1.1)" />
+            <use href="#sprig" transform="translate(302 286) rotate(40) scale(-1 1)" />
+            <use href="#sprig" transform="translate(200 340) rotate(-6) scale(0.95)" />
+
+            <use href="#breath" transform="translate(98 214) scale(1.15)" />
+            <use href="#breath" transform="translate(330 216) scale(1.1)" />
+            <use href="#breath" transform="translate(140 126) scale(0.95)" />
+            <use href="#breath" transform="translate(292 122) scale(0.95)" />
+            <use href="#breath" transform="translate(212 96) scale(0.85)" />
+
+            <use href="#bloom" transform="translate(122 206) scale(0.94) rotate(-8)" style="color:#ffb3cf" />
+            <use href="#bloom" transform="translate(306 208) scale(0.94) rotate(10)" style="color:#ffb3cf" />
+            <use href="#bloom" transform="translate(168 156) scale(1.08) rotate(6)" style="color:#f78ab5" />
+            <use href="#bloom" transform="translate(264 154) scale(1.08) rotate(-6)" style="color:#f78ab5" />
+            <use href="#bloom" transform="translate(212 132) scale(1.16)" style="color:#ff9cc2" />
+            <use href="#bloom" transform="translate(152 244) scale(0.86) rotate(14)" style="color:#ffc6db" />
+            <use href="#bloom" transform="translate(274 244) scale(0.86) rotate(-14)" style="color:#ffc6db" />
+            <use href="#bloom" transform="translate(212 206) scale(1.02)" style="color:#ffd3e3" />
+
+            <path d="M104 268 Q 210 312 316 268 L 238 468 Q 210 484 182 468 Z" fill="url(#wrapBack)" stroke="#f3b4cf" stroke-width="2" />
+            <path d="M104 268 Q 210 320 316 268 L 246 442 Q 210 462 174 442 Z" fill="url(#wrapGrad)" />
+            <path d="M104 268 Q 210 320 316 268 L 246 442 Q 210 462 174 442 Z" fill="url(#dots)" />
+            <path d="M104 268 L 210 458 L 154 296 Z" fill="#ffffff" opacity="0.28" />
+            <path d="M316 268 L 210 458 L 266 296 Z" fill="#e879ab" opacity="0.12" />
+            <path d="M104 268 Q 210 320 316 268" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.8" />
+
+            <g class="bow">
+              <path d="M210 392 C 172 356 132 366 146 396 C 156 418 190 410 210 396 Z" fill="url(#ribbonGrad)" stroke="#ffffff" stroke-width="2" />
+              <path d="M210 392 C 248 356 288 366 274 396 C 264 418 230 410 210 396 Z" fill="url(#ribbonGrad)" stroke="#ffffff" stroke-width="2" />
+              <path d="M202 400 Q 184 436 172 470 L 190 462 L 198 478 Q 206 438 210 404 Z" fill="#f587b3" stroke="#ffffff" stroke-width="1.6" />
+              <path d="M218 400 Q 236 436 248 470 L 230 462 L 222 478 Q 214 438 210 404 Z" fill="#f587b3" stroke="#ffffff" stroke-width="1.6" />
+              <ellipse cx="210" cy="396" rx="12" ry="10" fill="#ffabc9" stroke="#ffffff" stroke-width="2" />
+              <path d="M206 392 Q 210 388 214 392" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <g fill="#ff92bc" opacity="0.9">
+            <path d="M46 130 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" />
+            <path d="M374 152 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" />
+            <path d="M66 350 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" />
+          </g>
+        </svg>
+      </button>
+
+      <div class="tap-hint" id="tapHint"><span>♡</span> tap the bouquet to open your letter <span>♡</span></div>
+    </div>
+
+    <p class="footer-note">wrapped in pink hugs &amp; Christmas magic ✧</p>
+  </main>
+
+  <div class="letter-overlay" id="overlay" aria-hidden="true">
+    <div class="overlay-backdrop" id="backdrop"></div>
+    <div class="letter-wrap" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close-button" id="closeLetter" aria-label="Close letter">✕</button>
+      <div class="envelope" id="envelope" aria-hidden="true">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-seal">♡</div>
+        </div>
+      </div>
+      <article class="letter" id="letter">
+        <div class="letter-lace" aria-hidden="true"></div>
+        <div class="letter-inner">
+          <div class="letter-top">
+            <span class="mini-flower">✿</span>
+            <span class="letter-label">a Christmas note for you</span>
+            <span class="mini-flower">✿</span>
+          </div>
+          <h2 id="letterTitle">Dear Myles,</h2>
+          <p class="letter-line">Merry Christmas, my favorite human! ✨</p>
+          <p class="letter-line">I wanted to send you a whole bouquet of pink flowers, because if happiness had a color, it would be the exact shade of your smile. Every petal is a little wish for your day to be soft, sweet, and full of warm fuzzy moments.</p>
+          <p class="letter-line">May your Christmas be sprinkled with hot cocoa, cozy blankets, twinkly lights, tiny cookies, and all the cuddles your heart can hold. I hope this year brings you the kind of joy that makes you do a little happy dance in the kitchen.</p>
+          <p class="letter-line">Thank you for being the sweetest friend and for making the world feel a whole lot brighter just by being in it. You deserve every pretty thing, every kind word, and every bit of Christmas magic. <span class="heart-inline">♡</span></p>
+          <p class="letter-sign">With a bouquet of pink hugs,<br /><span>your friend</span> <span class="signature">♡</span></p>
+          <div class="letter-stamp" aria-hidden="true">
+            <span>✦</span> made with love, just for Myles <span>✦</span>
+          </div>
+        </div>
+      </article>
+      <button class="more-love" id="moreLove">send more sparkles ✧</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
